@@ -1,6 +1,12 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import sqlite3
+import os
+import uvicorn
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))  # usa a porta do Render se existir
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=True)
 
 app = FastAPI()
 
